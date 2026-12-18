@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+demo/
+*.sqlite
+demo_backup_before_rename/

@@ -1,0 +1,228 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "0. Demo console (GUI for everything)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "console"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "1. Setup demo workspace",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "setup-demo"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "2. Start ledger nodes (keep running)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "start-nodes"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "3. Send circular to alice, bob, carol",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "send",
+        "--to",
+        "alice,bob,carol"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "4. Open as alice (secure viewer)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "open",
+        "--as",
+        "alice"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "4b. Open as bob, recording allowed (for filming)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "open",
+        "--as",
+        "bob",
+        "--demo-recording"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "4c. Open as carol, windowed (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "open",
+        "--as",
+        "carol",
+        "--windowed",
+        "--no-guard"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "5. Ledger status",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "status"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "6. Ledger history",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "history"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "7. Trace a leaked file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "trace",
+        "--leak",
+        "${input:leakFile}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "8. Audit all ledger copies",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "audit"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "9. Rogue admin rewrites node n3",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "tamper",
+        "--node",
+        "n3"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "10. Print checkpoint sheet",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "checkpoint"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Test harness: simulate bob opening",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sanket",
+      "args": [
+        "simulate-open",
+        "--as",
+        "bob"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Test harness: make leak files from last simulated open",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/make_test_leaks.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Measure watermark robustness",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/robustness_test.py",
+      "args": [
+        "--trials",
+        "5"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run end-to-end tests",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tests/test_end_to_end.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "leakFile",
+      "type": "promptString",
+      "description": "Path to the leaked image or PDF",
+      "default": "demo/leaks/bob_screenshot.jpg"
+    }
+  ]
+}

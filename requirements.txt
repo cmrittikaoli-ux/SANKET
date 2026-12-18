@@ -1,0 +1,8 @@
+# All of these ship prebuilt Windows wheels for Python 3.11-3.14: no C compiler needed.
+cryptography>=50          # ML-KEM-768 (FIPS 203), ML-DSA-65 (FIPS 204), AES-GCM, scrypt (via OpenSSL)
+slh-dsa==0.2.5            # SLH-DSA (FIPS 205) for the CA root of trust
+numpy>=2.0
+opencv-python-headless>=4.10   # SIFT alignment + image processing for the forensic lab
+pymupdf>=1.24             # render PDFs in memory
+reedsolo>=1.7             # Reed-Solomon error correction for the watermark payload
+PySide6-Essentials>=6.7   # the sandbox viewer app
